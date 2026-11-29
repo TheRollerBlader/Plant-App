@@ -10,6 +10,19 @@ A botanical identification, soil moisture monitoring, and plant health diagnosti
 - **Diagnostics**: Multi-spectral hydration indices and growth rate tracking.
 - **Analytics & Surface Modeling**: 3D soil moisture gradient interpolation and microclimate hazard heatmaps.
 
+```mermaid
+flowchart LR
+    CAM["Leaf & Soil Image Input"] --> SEG["Segmentation & Color Calibration"]
+    SEG --> CLF["Foliar Pathology Classifier"]
+    SENS["Ambient & Moisture Telemetry"] --> HYD["Hydration Surface Model"]
+    CLF --> DIAG["Care & Watering Schedule"]
+    HYD --> DIAG
+```
+
+## Roadmap & Development Setup
+1. **Stage 1 (Current)**: Architectural specification, visual benchmarks, and typed telemetry status contracts (`src/components/`).
+2. **Stage 2 (Q2 2027)**: Interactive web/mobile PWA shell, species model integration, and live moisture alert thresholds.
+
 ## Visual Assets
 - `assets/3d_surface.png`: 3D soil hydration surface interpolation
 - `assets/performance_metrics.png`: Disease diagnostic model ROC-AUC and precision-recall metrics
