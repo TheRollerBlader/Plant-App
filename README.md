@@ -20,8 +20,16 @@ flowchart LR
 ```
 
 ## Roadmap & Development Setup
-1. **Stage 1 (Current)**: Architectural specification, visual benchmarks, and typed telemetry status contracts (`src/components/`).
+1. **Stage 1 (Current)**: Architectural specification, visual benchmarks, and typed telemetry status contracts (`src/components/`, `src/utils/`).
 2. **Stage 2 (Q2 2027)**: Interactive web/mobile PWA shell, species model integration, and live moisture alert thresholds.
+
+### CI & Type Verification
+
+GitHub Actions (`.github/workflows/ci.yml`) runs strict TypeScript checks across `src/` on Node.js 20 and 22:
+
+```bash
+find src \( -name '*.ts' -o -name '*.tsx' \) -print0 | xargs -0 npx --yes -p typescript tsc --noEmit --strict --target ES2022 --module ESNext
+```
 
 ## Visual Assets
 - `assets/3d_surface.png`: 3D soil hydration surface interpolation
